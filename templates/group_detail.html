@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ group.name }}</h2>
+<p>Kurs: {{ group.course.name }}</p>
+<p>Ustoz: {{ group.teacher.full_name }}</p>
+
+<hr>
+
+<h4>👨‍🎓 Studentlar</h4>
+<ul class="list-group">
+    {% for student in students %}
+        <li class="list-group-item">{{ student.full_name }}</li>
+    {% empty %}
+        <li class="list-group-item text-muted">Studentlar yo‘q</li>
+    {% endfor %}
+</ul>
+{% endblock %}
+

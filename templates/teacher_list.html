@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>👨‍🏫 Ustozlar</h2>
+
+<div class="row">
+    {% for teacher in teachers %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>{{ teacher.full_name }}</h5>
+                    <p class="text-muted">{{ teacher.email }}</p>
+                    <a href="{% url 'teacher_detail' teacher.id %}" class="btn btn-outline-primary btn-sm">
+                        Guruhlari
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
